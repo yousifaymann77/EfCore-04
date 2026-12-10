@@ -75,6 +75,22 @@ namespace EfCore_04Assign.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Branches", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "MNF-01",
+                            Address = "Paris street , ShebinElkom",
+                            Name = "Menofia Main Branch",
+                            PhoneNumber = "0223456789"
+                        },
+                        new
+                        {
+                            Code = "ALX-01",
+                            Address = "Stanley, Alexandria",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "0334567890"
+                        });
                 });
 
             modelBuilder.Entity("EfCore_04Assign.Entities.Customer", b =>
@@ -187,6 +203,26 @@ namespace EfCore_04Assign.Migrations
                         .IsUnique();
 
                     b.ToTable("Managers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BranchCode = "MNF-01",
+                            Email = "Yousef@bank.com",
+                            FullName = "Yousif Ayman",
+                            HireDate = new DateTime(2020, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01012345678"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BranchCode = "ALX-01",
+                            Email = "mohamed@bank.com",
+                            FullName = "Mohamed Ahmed",
+                            HireDate = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01098765432"
+                        });
                 });
 
             modelBuilder.Entity("EfCore_04Assign.Entities.Transaction", b =>

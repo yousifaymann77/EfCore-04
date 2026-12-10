@@ -39,6 +39,24 @@ namespace EfCore_04Assign.Configurations
                        .WithOne(a => a.Branch)
                        .HasForeignKey(a => a.BranchCode)
                        .OnDelete(DeleteBehavior.Restrict);
-        } 
+
+
+            builder.HasData(
+                            new Branch
+                            {
+                                Code = "MNF-01",
+                                Name = "Menofia Main Branch",
+                                Address = "Paris street , ShebinElkom",
+                                PhoneNumber = "0223456789"
+                            },
+                            new Branch
+                            {
+                                Code = "ALX-01",
+                                Name = "Alexandria Branch",
+                                Address = "Stanley, Alexandria",
+                                PhoneNumber = "0334567890"
+                            });
+
+        }
     }
 }
